@@ -1,4 +1,3 @@
-
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -9,6 +8,7 @@ import {
   Bell,
   ShieldCheck,
   X,
+  ChevronRight,
 } from "lucide-react";
 
 import { getRole } from "../../services/authService.js";
@@ -48,7 +48,7 @@ const mainNavigation = [
 
 export default function AdminSidebar({
   isOpen = false,
-  onClose = () => { },
+  onClose = () => {},
 }) {
   const role = getRole()
     ?.replace(/^ROLE_/i, "")
@@ -59,11 +59,13 @@ export default function AdminSidebar({
   const navigation = [
     ...mainNavigation,
     ...(isSuperAdmin
-      ? [{
-        label: "Staff Accounts",
-        path: "/admin/staff-accounts",
-        icon: ShieldCheck,
-      }]
+      ? [
+          {
+            label: "Staff Accounts",
+            path: "/admin/staff-accounts",
+            icon: ShieldCheck,
+          },
+        ]
       : []),
   ];
 
@@ -75,69 +77,217 @@ export default function AdminSidebar({
           type="button"
           aria-label="Close navigation"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="
+            fixed
+            inset-0
+            z-40
+            bg-[#183B5B]/40
+            backdrop-blur-[2px]
+            lg:hidden
+          "
         />
       )}
 
       <aside
         id="admin-sidebar"
         className={`
-          fixed inset-y-0 left-0 z-50
-          flex h-screen w-72 shrink-0 flex-col
-          overflow-y-auto
-          bg-[#183B5B] text-white
-          shadow-xl transition-transform duration-300
+          fixed
+          inset-y-0
+          left-0
+          z-50
+          flex
+          h-screen
+          w-[min(86vw,320px)]
+          shrink-0
+          flex-col
+          overflow-hidden
+          bg-[#183B5B]
+          text-white
+          shadow-2xl
+          transition-transform
+          duration-300
 
-         lg:fixed lg:inset-y-0 lg:left-0 lg:z-20
-         lg:translate-x-0 lg:shadow-none
+          lg:fixed
+          lg:inset-y-0
+          lg:left-0
+          lg:z-20
+          lg:w-72
+          lg:translate-x-0
+          lg:shadow-none
 
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          ${isOpen
+            ? "translate-x-0"
+            : "-translate-x-full"
+          }
         `}
       >
-        {/* Branding */}
-        <div className="border-b border-white/15 px-6 py-6">
-          <div className="flex items-center justify-between gap-3">
-            <NavLink
-              to="/admin/dashboard"
-              onClick={onClose}
-              className="flex min-w-0 items-center gap-3"
+
+        {/* Mobile close */}
+        <div
+          className="
+            flex
+            items-center
+            justify-between
+            border-b
+            border-white/10
+            px-5
+            py-5
+            lg:hidden
+          "
+        >
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-200/70">
+              NANDU
+            </p>
+
+            <p className="mt-1 text-sm font-bold text-white">
+              Management
+            </p>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={onClose}
+            className="
+              flex
+              h-11
+              w-11
+              items-center
+              justify-center
+              rounded-xl
+              bg-white/10
+              text-white
+            "
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        {/* Desktop branding */}
+        <div
+          className="
+            hidden
+            border-b
+            border-white/15
+            px-6
+            py-6
+            lg:block
+          "
+        >
+          <NavLink
+            to="/admin/dashboard"
+            onClick={onClose}
+            className="flex items-center gap-3"
+          >
+            <div
+              className="
+                flex
+                h-14
+                w-14
+                shrink-0
+                items-center
+                justify-center
+                rounded-2xl
+                bg-white
+                p-2
+                shadow-md
+              "
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md">
-                <img
-                  src="/nandu_group_of_hostels_logo.svg"
-                  alt="NANDU Group of Hostels"
-                  className="h-full w-full object-contain"
-                />
-              </div>
+              <img
+                src="/nandu_group_of_hostels_logo.svg"
+                alt="NANDU Group of Hostels"
+                className="h-full w-full object-contain"
+              />
+            </div>
 
-              <div className="min-w-0">
-                <h2 className="text-lg font-black tracking-tight">
-                  NANDU
-                </h2>
+            <div>
+              <h2 className="text-lg font-black tracking-tight">
+                NANDU
+              </h2>
 
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-blue-100/80">
-                  Management Portal
-                </p>
-              </div>
-            </NavLink>
+              <p
+                className="
+                  mt-1
+                  text-[9px]
+                  font-bold
+                  uppercase
+                  tracking-[0.12em]
+                  text-blue-100/80
+                "
+              >
+                Management Portal
+              </p>
+            </div>
+          </NavLink>
+        </div>
 
-            <button
-              type="button"
-              aria-label="Close menu"
-              onClick={onClose}
-              className="rounded-lg p-2 text-white/80 hover:bg-white/10 lg:hidden"
-            >
-              <X size={20} />
-            </button>
+        {/* Mobile brand */}
+        <div
+          className="
+            flex
+            items-center
+            gap-3
+            border-b
+            border-white/10
+            px-5
+            py-5
+            lg:hidden
+          "
+        >
+          <div
+            className="
+              flex
+              h-12
+              w-12
+              items-center
+              justify-center
+              rounded-xl
+              bg-white
+              p-2
+            "
+          >
+            <img
+              src="/nandu_group_of_hostels_logo.svg"
+              alt="NANDU"
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <div>
+            <p className="text-lg font-black tracking-tight">
+              NANDU
+            </p>
+
+            <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-blue-100/70">
+              Group of Hostels
+            </p>
           </div>
         </div>
 
         {/* Navigation */}
         <nav
           aria-label="Management navigation"
-          className="flex-1 px-4 py-7"
+          className="
+            flex-1
+            overflow-y-auto
+            px-3
+            py-5
+            lg:px-4
+            lg:py-7
+          "
         >
-          <p className="mb-4 px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200/70">
+          <p
+            className="
+              mb-3
+              px-3
+              text-[10px]
+              font-bold
+              uppercase
+              tracking-[0.2em]
+              text-blue-200/60
+            "
+          >
             Workspace
           </p>
 
@@ -151,24 +301,76 @@ export default function AdminSidebar({
                   to={item.path}
                   onClick={onClose}
                   className={({ isActive }) => `
-                    flex min-h-12 items-center gap-3
-                    rounded-xl border-l-[3px]
-                    px-4 py-3 text-sm
-                    font-semibold transition-all duration-200
+                    group
+                    flex
+                    min-h-12
+                    items-center
+                    gap-3
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-sm
+                    font-semibold
+                    transition-all
 
-                    ${isActive
-                      ? "border-[#E58B8B] bg-white/15 text-white shadow-sm"
-                      : "border-transparent text-blue-100/80 hover:bg-white/10 hover:text-white"
+                    ${
+                      isActive
+                        ? `
+                          bg-white/[0.13]
+                          text-white
+                          shadow-sm
+                        `
+                        : `
+                          text-blue-100/75
+                          hover:bg-white/[0.08]
+                          hover:text-white
+                        `
                     }
                   `}
                 >
-                  <Icon
-                    size={19}
-                    strokeWidth={1.9}
-                    className="shrink-0"
-                  />
+                  {({ isActive }) => (
+                    <>
+                      <span
+                        className={`
+                          flex
+                          h-9
+                          w-9
+                          shrink-0
+                          items-center
+                          justify-center
+                          rounded-lg
+                          ${
+                            isActive
+                              ? "bg-white/10"
+                              : "bg-transparent"
+                          }
+                        `}
+                      >
+                        <Icon
+                          size={19}
+                          strokeWidth={
+                            isActive ? 2.2 : 1.8
+                          }
+                        />
+                      </span>
 
-                  <span>{item.label}</span>
+                      <span className="flex-1">
+                        {item.label}
+                      </span>
+
+                      <ChevronRight
+                        size={15}
+                        className={`
+                          transition-all
+                          ${
+                            isActive
+                              ? "translate-x-0 opacity-70"
+                              : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-40"
+                          }
+                        `}
+                      />
+                    </>
+                  )}
                 </NavLink>
               );
             })}
@@ -176,12 +378,19 @@ export default function AdminSidebar({
         </nav>
 
         {/* Footer */}
-        <div className="border-t border-white/15 px-6 py-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-blue-100/75">
+        <div
+          className="
+            border-t
+            border-white/10
+            px-5
+            py-5
+          "
+        >
+          <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-blue-100/65">
             NANDU Group of Hostels
           </p>
 
-          <p className="mt-1 text-[11px] text-blue-200/65">
+          <p className="mt-1 text-[11px] text-blue-200/55">
             Hyderabad, Telangana
           </p>
         </div>

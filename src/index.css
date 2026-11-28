@@ -148,3 +148,17 @@ html {
   box-shadow: none !important;
   border-color: transparent !important;
 }
+
+
+.nandu-filter-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nandu-filter-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
