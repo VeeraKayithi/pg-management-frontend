@@ -936,7 +936,7 @@ export default function Tenants() {
   return (
     <main className="min-h-screen bg-[var(--pg-bg,#F7F5EF)] px-4 py-6 text-[#183B5B] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-
+        <AdminHeader title="Tenants" />
 
 
         {/* ================================================== */}
@@ -1358,8 +1358,8 @@ export default function Tenants() {
                           <div className="mt-1">
                             <span
                               className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide ${active
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-slate-100 text-slate-600"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-slate-100 text-slate-600"
                                 }`}
                             >
                               {tenant.tenantStatus || "—"}

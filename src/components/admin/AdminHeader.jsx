@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import {
   LogOut,
   Menu,
-  UserRound,
 } from "lucide-react";
 
 import {
@@ -81,11 +80,9 @@ export function AdminUtilityBar({
           lg:px-8
         "
       >
-
-        {/* Left side */}
+        {/* Left */}
         <div className="flex min-w-0 items-center gap-3">
 
-          {/* Desktop menu button */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -112,7 +109,6 @@ export function AdminUtilityBar({
 
           {/* Mobile brand */}
           <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-
             <div
               className="
                 flex
@@ -149,10 +145,10 @@ export function AdminUtilityBar({
           </span>
         </div>
 
-        {/* Right side */}
+        {/* Right */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
 
-          {/* Desktop user identity */}
+          {/* Desktop user */}
           <div className="hidden min-w-0 text-right sm:block">
             <p
               className="
@@ -172,26 +168,7 @@ export function AdminUtilityBar({
             </p>
           </div>
 
-          {/* Mobile avatar */}
-          <div
-            className="
-              flex
-              h-9
-              w-9
-              items-center
-              justify-center
-              rounded-full
-              bg-[#E8F0F7]
-              text-[#183B5B]
-              sm:hidden
-            "
-          >
-            <UserRound
-              size={17}
-              strokeWidth={2}
-            />
-          </div>
-
+          {/* Notifications */}
           <div className="flex items-center">
             <NotificationBell
               destination="/admin/notifications"
@@ -224,7 +201,7 @@ export function AdminUtilityBar({
         </div>
       </header>
 
-      {/* Mobile user greeting strip */}
+      {/* Mobile greeting */}
       <div
         className="
           border-b

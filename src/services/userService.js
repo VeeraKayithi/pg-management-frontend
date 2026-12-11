@@ -39,3 +39,11 @@ export const updateStaffAccountStatus = async (
 
   return response.data;
 };
+
+export const updateStaffAccount = async (userId, accountData) => {
+  const response = await apiClient.put(
+    `${USER_URL}/staff-accounts/${userId}`,
+    accountData
+  );
+  return response.data;
+};
