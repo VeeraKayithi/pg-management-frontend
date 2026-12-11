@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+
 import {
   LayoutDashboard,
   Building2,
@@ -9,9 +10,15 @@ import {
   ShieldCheck,
   X,
   ChevronRight,
+  UserRound,
+  LogOut,
 } from "lucide-react";
 
-import { getRole } from "../../services/authService.js";
+import {
+  getRole,
+  getUsername,
+  logoutUser,
+} from "../../services/authService.js";
 
 const mainNavigation = [
   {
@@ -46,10 +53,20 @@ const mainNavigation = [
   },
 ];
 
+const ROLE_LABELS = {
+  ADMIN: "Super Admin",
+  BUILDING_ADMIN: "Building Admin",
+  SUPERVISOR: "Supervisor",
+};
+
 export default function AdminSidebar({
   isOpen = false,
-  onClose = () => {},
+  onClose = () => { },
 }) {
+  const navigate = useNavigate();
+
+  const username = getUsername() || "Admin";
+
   const role = getRole()
     ?.replace(/^ROLE_/i, "")
     ?.toUpperCase();
@@ -60,14 +77,20 @@ export default function AdminSidebar({
     ...mainNavigation,
     ...(isSuperAdmin
       ? [
-          {
-            label: "Staff Accounts",
-            path: "/admin/staff-accounts",
-            icon: ShieldCheck,
-          },
-        ]
+        {
+          label: "Staff Accounts",
+          path: "/admin/staff-accounts",
+          icon: ShieldCheck,
+        },
+      ]
       : []),
   ];
+
+  const handleLogout = () => {
+    onClose();
+    logoutUser();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <>
@@ -122,7 +145,7 @@ export default function AdminSidebar({
         `}
       >
 
-        {/* Mobile close */}
+        {/* Mobile top */}
         <div
           className="
             flex
@@ -206,16 +229,7 @@ export default function AdminSidebar({
                 NANDU
               </h2>
 
-              <p
-                className="
-                  mt-1
-                  text-[9px]
-                  font-bold
-                  uppercase
-                  tracking-[0.12em]
-                  text-blue-100/80
-                "
-              >
+              <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-blue-100/80">
                 Management Portal
               </p>
             </div>
@@ -313,18 +327,9 @@ export default function AdminSidebar({
                     font-semibold
                     transition-all
 
-                    ${
-                      isActive
-                        ? `
-                          bg-white/[0.13]
-                          text-white
-                          shadow-sm
-                        `
-                        : `
-                          text-blue-100/75
-                          hover:bg-white/[0.08]
-                          hover:text-white
-                        `
+                    ${isActive
+                      ? "bg-white/[0.13] text-white shadow-sm"
+                      : "text-blue-100/75 hover:bg-white/[0.08] hover:text-white"
                     }
                   `}
                 >
@@ -339,10 +344,9 @@ export default function AdminSidebar({
                           items-center
                           justify-center
                           rounded-lg
-                          ${
-                            isActive
-                              ? "bg-white/10"
-                              : "bg-transparent"
+                          ${isActive
+                            ? "bg-white/10"
+                            : "bg-transparent"
                           }
                         `}
                       >
@@ -362,10 +366,9 @@ export default function AdminSidebar({
                         size={15}
                         className={`
                           transition-all
-                          ${
-                            isActive
-                              ? "translate-x-0 opacity-70"
-                              : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-40"
+                          ${isActive
+                            ? "translate-x-0 opacity-70"
+                            : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-40"
                           }
                         `}
                       />
@@ -377,22 +380,92 @@ export default function AdminSidebar({
           </div>
         </nav>
 
-        {/* Footer */}
+        {/* Mobile account footer */}
         <div
           className="
-            border-t
-            border-white/10
-            px-5
-            py-5
-          "
+    border-t
+    border-white/10
+    px-4
+    py-3
+    lg:hidden
+  "
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-blue-100/65">
-            NANDU Group of Hostels
-          </p>
+          <div
+            className="
+      flex
+      items-center
+      gap-3
+      rounded-xl
+      bg-white/[0.06]
+      px-3
+      py-2.5
+    "
+          >
+            {/* User */}
+            <div
+              className="
+        flex
+        h-8
+        w-8
+        shrink-0
+        items-center
+        justify-center
+        rounded-full
+        bg-white/[0.08]
+        text-blue-100/70
+      "
+            >
+              <UserRound
+                size={15}
+                strokeWidth={1.9}
+              />
+            </div>
 
-          <p className="mt-1 text-[11px] text-blue-200/55">
-            Hyderabad, Telangana
-          </p>
+            {/* User details */}
+            <div className="min-w-0 flex-1">
+              <p
+                className="
+          truncate
+          text-[11px]
+          font-bold
+          text-white
+        "
+                title={username}
+              >
+                {username}
+              </p>
+
+              <p className="mt-0.5 text-[9px] text-blue-200/55">
+                {ROLE_LABELS[role] || "Management"}
+              </p>
+            </div>
+
+            {/* Logout */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label="Logout"
+              title="Logout"
+              className="
+        flex
+        h-8
+        w-8
+        shrink-0
+        items-center
+        justify-center
+        rounded-lg
+        text-blue-100/55
+        transition
+        hover:bg-white/[0.08]
+        hover:text-white
+      "
+            >
+              <LogOut
+                size={16}
+                strokeWidth={1.9}
+              />
+            </button>
+          </div>
         </div>
       </aside>
     </>
